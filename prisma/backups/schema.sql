@@ -1431,6 +1431,25 @@ CREATE TABLE IF NOT EXISTS "public"."user_events" (
 ALTER TABLE "public"."user_events" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."user_subscriptions" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid",
+    "app_id" "text" NOT NULL,
+    "email" "text",
+    "stripe_customer_id" "text",
+    "stripe_subscription_id" "text",
+    "plan" "text" DEFAULT 'free'::"text" NOT NULL,
+    "status" "text" DEFAULT 'inactive'::"text" NOT NULL,
+    "is_pro" boolean DEFAULT false NOT NULL,
+    "current_period_end" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."user_subscriptions" OWNER TO "postgres";
+
+
 ALTER TABLE ONLY "public"."stadtdaten"
     ADD CONSTRAINT "Stadtdaten_pkey" PRIMARY KEY ("nr");
 
@@ -1516,6 +1535,16 @@ ALTER TABLE ONLY "public"."user_events"
 
 
 
+ALTER TABLE ONLY "public"."user_subscriptions"
+    ADD CONSTRAINT "user_subscriptions_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."user_subscriptions"
+    ADD CONSTRAINT "user_subscriptions_user_id_app_id_key" UNIQUE ("user_id", "app_id");
+
+
+
 CREATE UNIQUE INDEX "Platzdaten_NR_unique_idx" ON "public"."platzdaten" USING "btree" ("nr");
 
 
@@ -1549,6 +1578,18 @@ CREATE INDEX "idx_platzdaten_history_record_id" ON "public"."platzdaten_history"
 
 
 CREATE INDEX "idx_platzdaten_unverified_email" ON "public"."platzdaten" USING "btree" ("va_email", "nr") WHERE (("verified_at" IS NULL) AND ("va_email" IS NOT NULL) AND ("btrim"("va_email") <> ''::"text"));
+
+
+
+CREATE INDEX "idx_user_subscriptions_app_email" ON "public"."user_subscriptions" USING "btree" ("app_id", "lower"("email"));
+
+
+
+CREATE INDEX "idx_user_subscriptions_app_sub" ON "public"."user_subscriptions" USING "btree" ("app_id", "stripe_subscription_id");
+
+
+
+CREATE INDEX "idx_user_subscriptions_app_user" ON "public"."user_subscriptions" USING "btree" ("app_id", "user_id");
 
 
 
@@ -1653,6 +1694,11 @@ ALTER TABLE ONLY "public"."profiles"
 
 ALTER TABLE ONLY "public"."user_events"
     ADD CONSTRAINT "user_events_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."users"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_subscriptions"
+    ADD CONSTRAINT "user_subscriptions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."users"("id") ON DELETE CASCADE;
 
 
 
@@ -1770,6 +1816,10 @@ CREATE POLICY "Users can update their own profile" ON "public"."profiles" FOR UP
 
 
 
+CREATE POLICY "Users can view own subscriptions" ON "public"."user_subscriptions" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
 CREATE POLICY "Users can view their own businesses" ON "public"."geschaefte" FOR SELECT USING (("auth"."uid"() = "user_id"));
 
 
@@ -1834,6 +1884,9 @@ ALTER TABLE "public"."token_rate_limits" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."user_events" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."user_subscriptions" ENABLE ROW LEVEL SECURITY;
 
 
 
@@ -2331,6 +2384,12 @@ GRANT ALL ON TABLE "public"."token_rate_limits" TO "service_role";
 GRANT ALL ON TABLE "public"."user_events" TO "anon";
 GRANT ALL ON TABLE "public"."user_events" TO "authenticated";
 GRANT ALL ON TABLE "public"."user_events" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."user_subscriptions" TO "anon";
+GRANT ALL ON TABLE "public"."user_subscriptions" TO "authenticated";
+GRANT ALL ON TABLE "public"."user_subscriptions" TO "service_role";
 
 
 

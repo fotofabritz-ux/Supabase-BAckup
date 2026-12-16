@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict CuSAUenjhhIVldgE3HKxV69xUicmr0cAopra03mocnOd5jpCsIBk3gcm7yp3j3P
+-- \restrict RNwy8C8dqAJmGOFhc9k1fqttcOLbdbec536QBmIbc4qciemXHOias55IWx2xQAw
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12
@@ -180,7 +180,7 @@ COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_pas
 00000000-0000-0000-0000-000000000000	1c229497-cc48-4a41-8a52-d72e3480446d	authenticated	authenticated	sarahreinhardt1213@gmail.com	$2a$10$KyLWIpz/G.rJ4g/xJYrJ4exKGxYKf.BOgDW4gSI9AI2z9bME8fkxm	\N	\N	127252762dae77eb7883f9d751fc72115677f31155e635aaace76592	2026-09-11 07:11:08.148234+00		\N			\N	\N	{"provider": "email", "providers": ["email"]}	{"sub": "1c229497-cc48-4a41-8a52-d72e3480446d", "email": "sarahreinhardt1213@gmail.com", "email_verified": false, "phone_verified": false}	\N	2026-09-11 07:11:08.09843+00	2026-09-11 07:11:08.709424+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	562e6f77-6c16-4793-a7c4-e8a56537b125	authenticated	authenticated	s.massel@aol.com	$2a$10$UEW50jis5PI6JLBZjAnOv.gGglkYmspV1Iuzn5n49vSWfo1zLOZGu	2026-08-29 11:27:26.451051+00	\N		2026-08-29 11:26:38.616206+00	694f5cca7283aab2b9941d4ae0ab31e7de13d9e3d04d558396282ab3	2026-10-29 20:57:50.56921+00			\N	2026-10-29 12:56:48.569133+00	{"provider": "email", "providers": ["email"]}	{"sub": "562e6f77-6c16-4793-a7c4-e8a56537b125", "email": "s.massel@aol.com", "email_verified": true, "phone_verified": false}	\N	2026-08-18 18:41:41.957988+00	2026-10-29 20:57:51.354402+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	b88ccc4a-9934-40cf-8cc8-d2e535ec2ee0	authenticated	authenticated	liinpipikakaland@yahoo.com	$2a$10$ZUw.TvsMrAwXONhYju4Cr.169xZPrVY.TJvIoAwKkV6yBoXIOBGUC	2026-09-25 08:06:23.785353+00	\N		2026-09-25 08:05:20.672671+00		\N			\N	2026-09-25 08:06:23.795463+00	{"provider": "email", "providers": ["email"]}	{"sub": "b88ccc4a-9934-40cf-8cc8-d2e535ec2ee0", "email": "liinpipikakaland@yahoo.com", "email_verified": true, "phone_verified": false}	\N	2026-09-25 08:05:20.602675+00	2026-09-25 19:50:59.569937+00	\N	\N			\N		0	\N		\N	f	\N	f
-00000000-0000-0000-0000-000000000000	ae36ede8-67a3-4986-9dbf-0b35306be171	authenticated	authenticated	jonaspaschenda@gmx.de	$2a$10$hCM1Yvu9/9Uwe7jYF6lkJOOEOj8OHtA1dB1Dr1QkmLFuNjMFRPP4e	2026-09-11 17:20:49.198587+00	\N		2026-09-11 17:20:43.113814+00		\N			\N	2026-09-11 17:22:58.488452+00	{"provider": "email", "providers": ["email"]}	{"sub": "ae36ede8-67a3-4986-9dbf-0b35306be171", "email": "jonaspaschenda@gmx.de", "email_verified": true, "phone_verified": false}	\N	2026-09-11 17:20:43.051956+00	2026-09-11 17:22:58.545516+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	ae36ede8-67a3-4986-9dbf-0b35306be171	authenticated	authenticated	jonaspaschenda@gmx.de	$2a$10$hCM1Yvu9/9Uwe7jYF6lkJOOEOj8OHtA1dB1Dr1QkmLFuNjMFRPP4e	2026-09-11 17:20:49.198587+00	\N		2026-09-11 17:20:43.113814+00		\N			\N	2026-12-16 08:15:17.968662+00	{"provider": "email", "providers": ["email"]}	{"sub": "ae36ede8-67a3-4986-9dbf-0b35306be171", "email": "jonaspaschenda@gmx.de", "email_verified": true, "phone_verified": false}	\N	2026-09-11 17:20:43.051956+00	2026-12-16 08:15:18.02028+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	d899aa03-095a-4447-8549-2a53f04fde37	authenticated	authenticated	swoebbeking@gmx.net	$2a$10$/SiNph9p4zixRoJN6ZYjHO8koikXo6rYfpCPg4tg0jeeUiXaJeAZe	2026-09-20 11:51:24.462461+00	\N		2026-09-20 11:51:14.310664+00		\N			\N	2026-09-20 11:51:24.468703+00	{"provider": "email", "providers": ["email"]}	{"sub": "d899aa03-095a-4447-8549-2a53f04fde37", "email": "swoebbeking@gmx.net", "email_verified": true, "phone_verified": false}	\N	2026-09-20 11:51:14.266781+00	2026-09-20 14:04:16.882189+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	00ba2681-c6a3-4c49-9e2c-9156b34fb0ba	authenticated	authenticated	thegreatmovierideschulz@gmail.com	$2a$10$xbKNmKk4WPAXxbwrhu2QmOkBD3lYokBuEwoF0vN2wJXmHV/g5xm1m	2026-09-27 13:57:32.307106+00	\N		2026-09-27 13:55:10.657175+00		\N			\N	2026-09-27 13:57:32.407614+00	{"provider": "email", "providers": ["email"]}	{"sub": "00ba2681-c6a3-4c49-9e2c-9156b34fb0ba", "email": "thegreatmovierideschulz@gmail.com", "email_verified": true, "phone_verified": false}	\N	2026-09-27 13:48:00.534114+00	2026-09-27 13:57:32.519455+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	1b621723-406e-45fa-86e4-a0b148cb9ebd	authenticated	authenticated	lillygoltz@yahoo.com	$2a$10$c0cMy2mj7ORXBL2FJjp4T.ZUMGdhC.imRy0dlMtITMsseTrVmZq4a	\N	\N	6f528ccbec3069cffaa2af9a8bf9579f21da371a7f6081bfcdd2dbfc	2026-09-25 08:05:01.611221+00		\N			\N	\N	{"provider": "email", "providers": ["email"]}	{"sub": "1b621723-406e-45fa-86e4-a0b148cb9ebd", "email": "lillygoltz@yahoo.com", "email_verified": false, "phone_verified": false}	\N	2026-09-25 08:05:01.4849+00	2026-09-25 08:05:02.327989+00	\N	\N			\N		0	\N		\N	f	\N	f
@@ -210,6 +210,7 @@ COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_pas
 00000000-0000-0000-0000-000000000000	5d80ad6b-74c2-412d-b4f8-8a007d2b6228	authenticated	authenticated	maiky1989@gmx.net	$2a$10$0llcbe5y1LCVPpYsbiz.yOq0AV7kjuqjaij5IgmYK8C0lIkZet0K.	2026-12-14 15:51:36.912775+00	\N		2026-12-14 15:51:04.736268+00		\N			\N	2026-12-14 15:51:36.940394+00	{"provider": "email", "providers": ["email"]}	{"sub": "5d80ad6b-74c2-412d-b4f8-8a007d2b6228", "email": "maiky1989@gmx.net", "email_verified": true, "phone_verified": false}	\N	2026-12-14 15:51:04.640907+00	2026-12-14 16:51:38.77242+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	05e8c445-25e6-4df8-a86d-d0f0ec7f7ad2	authenticated	authenticated	foto@fotofabritz.de	$2a$10$ASxQFWtHSNtz8.oovWJPte2a.Gf5d1v3imm4ZftJwsTERWd3FQA4C	\N	\N	aed1666059e1c764361cb8691f7cc0359af0ff715bec1ec982c50948	2026-11-05 21:30:30.041649+00		\N			\N	\N	{"provider": "email", "providers": ["email"]}	{"sub": "05e8c445-25e6-4df8-a86d-d0f0ec7f7ad2", "email": "foto@fotofabritz.de", "app_registered": "Weihnachtsmarkt-Finder", "email_verified": false, "phone_verified": false}	\N	2026-11-05 21:30:29.985028+00	2026-11-05 21:30:30.686915+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	2ef3a10a-ba12-4779-a799-b4e81d04651f	authenticated	authenticated	kf@fotofabritz.de	$2a$10$AYdgXhNpSmQPnyWHB9UsPeloXJb8a4YcrGn.YyhIuuWwiGZDxI2Hi	2026-11-06 22:40:47.882616+00	\N		2026-11-06 22:40:29.232516+00		\N			\N	2026-11-06 22:41:04.787043+00	{"provider": "email", "providers": ["email"]}	{"sub": "2ef3a10a-ba12-4779-a799-b4e81d04651f", "email": "kf@fotofabritz.de", "is_subscribed": true, "subscribed_at": "2026-11-20T23:01:29.655Z", "app_registered": "Weihnachtsmarkt-Finder", "email_verified": true, "phone_verified": false, "subscription_plan": "yearly", "subscription_price": "3,75 €", "subscription_product": "Weihnachtsmarkt-Finder"}	\N	2026-11-06 22:40:29.183287+00	2026-12-14 21:13:25.163841+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	5e0df2fa-b1ad-4ee8-914f-d87a53f9ef94	authenticated	authenticated	info@kirmes-agentur.de	$2a$10$8.kxd8JdwMMIGhur/RpMSudk1SUo35bI8PYK6PdQmVkPuqAy7MMLa	2026-12-15 21:49:53.839679+00	\N		2026-12-15 21:49:43.477169+00		\N			\N	2026-12-15 21:49:53.859208+00	{"provider": "email", "providers": ["email"]}	{"sub": "5e0df2fa-b1ad-4ee8-914f-d87a53f9ef94", "email": "info@kirmes-agentur.de", "email_verified": true, "phone_verified": false}	\N	2026-12-15 21:49:43.406576+00	2026-12-15 21:49:53.896135+00	\N	\N			\N		0	\N		\N	f	\N	f
 \.
 
 
@@ -286,6 +287,7 @@ ccd70fc5-8445-4b3d-b46b-673335c279f6	ccd70fc5-8445-4b3d-b46b-673335c279f6	{"sub"
 05e8c445-25e6-4df8-a86d-d0f0ec7f7ad2	05e8c445-25e6-4df8-a86d-d0f0ec7f7ad2	{"sub": "05e8c445-25e6-4df8-a86d-d0f0ec7f7ad2", "email": "foto@fotofabritz.de", "app_registered": "Weihnachtsmarkt-Finder", "email_verified": false, "phone_verified": false}	email	2026-11-05 21:30:30.019079+00	2026-11-05 21:30:30.019474+00	2026-11-05 21:30:30.019474+00	0b3efbef-dc2c-417e-badb-98fe03f2aa1f
 2ef3a10a-ba12-4779-a799-b4e81d04651f	2ef3a10a-ba12-4779-a799-b4e81d04651f	{"sub": "2ef3a10a-ba12-4779-a799-b4e81d04651f", "email": "kf@fotofabritz.de", "app_registered": "Weihnachtsmarkt-Finder", "email_verified": true, "phone_verified": false}	email	2026-11-06 22:40:29.210521+00	2026-11-06 22:40:29.210882+00	2026-11-06 22:40:29.210882+00	92535b0b-7800-4928-80c2-0b10cbedb989
 5d80ad6b-74c2-412d-b4f8-8a007d2b6228	5d80ad6b-74c2-412d-b4f8-8a007d2b6228	{"sub": "5d80ad6b-74c2-412d-b4f8-8a007d2b6228", "email": "maiky1989@gmx.net", "email_verified": true, "phone_verified": false}	email	2026-12-14 15:51:04.720049+00	2026-12-14 15:51:04.720278+00	2026-12-14 15:51:04.720278+00	a7fd5056-2ee5-46a5-a2d3-ebb9dad4fbb6
+5e0df2fa-b1ad-4ee8-914f-d87a53f9ef94	5e0df2fa-b1ad-4ee8-914f-d87a53f9ef94	{"sub": "5e0df2fa-b1ad-4ee8-914f-d87a53f9ef94", "email": "info@kirmes-agentur.de", "email_verified": true, "phone_verified": false}	email	2026-12-15 21:49:43.461474+00	2026-12-15 21:49:43.461518+00	2026-12-15 21:49:43.461518+00	31f6a001-0294-4a8c-ae19-e6035337a70f
 \.
 
 
@@ -379,6 +381,8 @@ aa2486b3-5a56-48ec-bb37-d8515b8c21b4	c61267de-05b1-4dfa-a671-3d9041e292c4	2026-0
 8952b71c-1491-450d-bf70-8852b7a5c1cb	2ef3a10a-ba12-4779-a799-b4e81d04651f	2026-11-06 22:41:04.787155+00	2026-12-14 21:13:25.172905+00	\N	aal1	\N	2026-12-14 21:13:25.172808	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0	87.177.82.76	\N	\N	\N	\N	\N
 3842abb3-9fdc-46ba-8d27-86fcff9f92e7	abbf1809-8dca-4ca5-bf6c-1cc48d8e29e8	2026-10-03 10:23:00.391081+00	2026-10-03 22:46:09.05475+00	\N	aal1	\N	2026-10-03 22:46:09.054661	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1	80.187.112.202	\N	\N	\N	\N	\N
 4277cc26-b601-4f7e-8429-96186c31df82	82838ff9-13da-4c0d-bb43-ba834a1bc4bb	2026-10-07 17:28:29.954657+00	2026-10-07 20:17:33.399232+00	\N	aal1	\N	2026-10-07 20:17:33.39914	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1	176.4.239.178	\N	\N	\N	\N	\N
+7d0c749b-c9b1-463b-aa05-a9a8ade236eb	5e0df2fa-b1ad-4ee8-914f-d87a53f9ef94	2026-12-15 21:49:53.85949+00	2026-12-15 21:49:53.85949+00	\N	aal1	\N	\N	Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1.1 Safari/605.1.15	87.178.202.249	\N	\N	\N	\N	\N
+bbd18424-fba5-4a2b-ab19-20a4acaa0138	ae36ede8-67a3-4986-9dbf-0b35306be171	2026-12-16 08:15:17.969266+00	2026-12-16 08:15:17.969266+00	\N	aal1	\N	\N	Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/451.3.1037362368 Mobile/15E148 Safari/604.1	87.178.202.249	\N	\N	\N	\N	\N
 0fdf26a7-40db-47a3-9b30-abe76d2ac136	562e6f77-6c16-4793-a7c4-e8a56537b125	2026-10-29 12:50:07.756145+00	2026-10-29 12:50:07.756145+00	\N	aal1	\N	\N	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1	104.28.30.42	\N	\N	\N	\N	\N
 215f4121-e638-447c-ab62-488629cfbbed	562e6f77-6c16-4793-a7c4-e8a56537b125	2026-10-29 12:56:48.570192+00	2026-10-29 12:56:48.570192+00	\N	aal1	\N	\N	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1	104.28.30.42	\N	\N	\N	\N	\N
 b8721ae5-8745-4720-9f54-62a67c6b95b2	317e85cf-2c57-4448-8a82-4ad5761e99d3	2026-10-19 14:11:12.631424+00	2026-10-19 14:11:12.631424+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36	2.211.149.89	\N	\N	\N	\N	\N
@@ -476,6 +480,8 @@ ce6cbb69-41cf-480a-b746-ea35233ad14e	2026-10-26 16:39:34.500202+00	2026-10-26 16
 e02f3b11-373f-4676-99dc-dcc1f220d3cd	2026-11-06 22:40:47.94353+00	2026-11-06 22:40:47.94353+00	otp	a45d7745-9f78-415c-a210-5764f95d62e3
 8952b71c-1491-450d-bf70-8852b7a5c1cb	2026-11-06 22:41:04.791597+00	2026-11-06 22:41:04.791597+00	password	ae4af287-4bc0-4a08-9959-edc3e7b296c1
 909be8e9-c20a-41fb-a23a-44ec19c81bdd	2026-12-14 15:51:36.989434+00	2026-12-14 15:51:36.989434+00	otp	7456e976-40f6-4372-9b6a-0dcca44efca4
+7d0c749b-c9b1-463b-aa05-a9a8ade236eb	2026-12-15 21:49:53.899356+00	2026-12-15 21:49:53.899356+00	otp	3fa37b6c-ccbd-4165-90a3-0c086600ab89
+bbd18424-fba5-4a2b-ab19-20a4acaa0138	2026-12-16 08:15:18.027367+00	2026-12-16 08:15:18.027367+00	password	0d96f68e-3a14-4c48-bed1-937bf8fb81b7
 \.
 
 
@@ -831,6 +837,8 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	527	sx3zoq3oqgu5	5d80ad6b-74c2-412d-b4f8-8a007d2b6228	f	2026-12-14 16:51:38.721934+00	2026-12-14 16:51:38.721934+00	lcxlblkuw6f4	909be8e9-c20a-41fb-a23a-44ec19c81bdd
 00000000-0000-0000-0000-000000000000	523	dvdelp2wtuyp	2ef3a10a-ba12-4779-a799-b4e81d04651f	t	2026-11-20 23:01:29.634704+00	2026-12-14 21:13:25.130966+00	7doikevqozlu	8952b71c-1491-450d-bf70-8852b7a5c1cb
 00000000-0000-0000-0000-000000000000	528	e2ed7ysin3i4	2ef3a10a-ba12-4779-a799-b4e81d04651f	f	2026-12-14 21:13:25.152663+00	2026-12-14 21:13:25.152663+00	dvdelp2wtuyp	8952b71c-1491-450d-bf70-8852b7a5c1cb
+00000000-0000-0000-0000-000000000000	529	kp6y4k4wz23w	5e0df2fa-b1ad-4ee8-914f-d87a53f9ef94	f	2026-12-15 21:49:53.876978+00	2026-12-15 21:49:53.876978+00	\N	7d0c749b-c9b1-463b-aa05-a9a8ade236eb
+00000000-0000-0000-0000-000000000000	530	nkltbuoprdrs	ae36ede8-67a3-4986-9dbf-0b35306be171	f	2026-12-16 08:15:17.999304+00	2026-12-16 08:15:17.999304+00	\N	bbd18424-fba5-4a2b-ab19-20a4acaa0138
 \.
 
 
@@ -15089,6 +15097,7 @@ ccd70fc5-8445-4b3d-b46b-673335c279f6	poolparty.weinheimer@gmail.com	user	2026-11
 2ef3a10a-ba12-4779-a799-b4e81d04651f	kf@fotofabritz.de	user	2026-11-17 11:22:17.842104+00	2026-11-17 11:22:17.842104+00	t	inactive	f	\N	\N
 05e8c445-25e6-4df8-a86d-d0f0ec7f7ad2	foto@fotofabritz.de	user	2026-11-17 11:22:17.842104+00	2026-11-23 19:40:14.941117+00	t	inactive	t	\N	\N
 5d80ad6b-74c2-412d-b4f8-8a007d2b6228	maiky1989@gmx.net	user	2026-12-14 15:51:04.637421+00	2026-12-14 15:51:04.637421+00	t	inactive	f	\N	\N
+5e0df2fa-b1ad-4ee8-914f-d87a53f9ef94	info@kirmes-agentur.de	user	2026-12-15 21:49:43.405828+00	2026-12-15 21:49:43.405828+00	t	inactive	f	\N	\N
 \.
 
 
@@ -20299,7 +20308,7 @@ COPY "storage"."vector_indexes" ("id", "name", "bucket_id", "data_type", "dimens
 -- Name: refresh_tokens_id_seq; Type: SEQUENCE SET; Schema: auth; Owner: supabase_auth_admin
 --
 
-SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 528, true);
+SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 530, true);
 
 
 --
@@ -20327,6 +20336,6 @@ SELECT pg_catalog.setval('"public"."platzdaten_staging_nr_seq"', 1788468269634, 
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict CuSAUenjhhIVldgE3HKxV69xUicmr0cAopra03mocnOd5jpCsIBk3gcm7yp3j3P
+-- \unrestrict RNwy8C8dqAJmGOFhc9k1fqttcOLbdbec536QBmIbc4qciemXHOias55IWx2xQAw
 
 RESET ALL;

@@ -394,38 +394,32 @@ ALTER FUNCTION "public"."rls_auto_enable"() OWNER TO "postgres";
 CREATE OR REPLACE FUNCTION "public"."set_kal_region_from_plz"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     AS $$
-declare
+DECLARE
   p1 text;
   p2 text;
-begin
-  -- Falls PLZ fehlt: Standardwert
-  if NEW.pl_plz is null then
-    NEW.kal_region := 'Ausland';
-    return NEW;
-  end if;
-
+BEGIN
   p1 := left(NEW.pl_plz::text, 1);
   p2 := left(NEW.pl_plz::text, 2);
 
   NEW.kal_region :=
-    case
-      when p1 in ('0','1') then 'O'
-      when p2 in ('23','29') then 'O'
-      when p2 in ('26','27','28') then 'W'
-      when p2 in ('20','21','22','24','25','27') then 'M'
-      when p1 in ('4','5','6') then 'W'
-      when p2 in ('30','31','38','39') then 'O'
-      when p2 in ('32','33','34','35') then 'W'
-      when p2 in ('36','37') then 'M'
-      when p1 in ('7','8') then 'S'
-      when p2 in ('90','91','92','93','94') then 'S'
-      when p2 in ('95','96','98','99') then 'O'
-      when p2 = '97' then 'M'
-      else 'Ausland'
-    end;
+    CASE
+      WHEN p1 IN ('0', '1') THEN 'O'
+      WHEN p2 IN ('23', '29') THEN 'O'
+      WHEN p2 IN ('26', '27', '28') THEN 'W'
+      WHEN p2 IN ('20', '21', '22', '24', '25', '27') THEN 'M'
+      WHEN p1 IN ('4', '5', '6') THEN 'W'
+      WHEN p2 IN ('30', '31', '38', '39') THEN 'O'
+      WHEN p2 IN ('32', '33', '34', '35') THEN 'W'
+      WHEN p2 IN ('36', '37') THEN 'M'
+      WHEN p1 IN ('7', '8') THEN 'S'
+      WHEN p2 IN ('90', '91', '92', '93', '94') THEN 'S'
+      WHEN p2 IN ('95', '96', '98', '99') THEN 'O'
+      WHEN p2 = '97' THEN 'M'
+      ELSE 'Ausland'
+    END;
 
-  return NEW;
-end;
+  RETURN NEW;
+END;
 $$;
 
 
@@ -1208,6 +1202,166 @@ CREATE OR REPLACE VIEW "public"."platzdaten_alphabetisch" WITH ("security_invoke
 ALTER VIEW "public"."platzdaten_alphabetisch" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."platzdaten_duplicate" (
+    "pl_ort" "text",
+    "nr" bigint NOT NULL,
+    "va_adresse" "text",
+    "kal_notiz" "text" DEFAULT ''::"text",
+    "int_kontrolle" "text",
+    "va_email" "text",
+    "kal_size" "text",
+    "pl_beschreibung" "text",
+    "pl_web" "text",
+    "va_web" "text",
+    "va_name" "text",
+    "pl_bez" "text",
+    "va_ort" "text",
+    "int_check" "text",
+    "pl_location" "text",
+    "kal_plzort" "text",
+    "kal_region" "text" NOT NULL,
+    "pl_start" "date",
+    "pl_ende" "date",
+    "futur_start" "date",
+    "futur_ende" "date",
+    "futur_frist" "date",
+    "int_update" timestamp with time zone,
+    "pl_lat" "text",
+    "pl_lon" "text",
+    "pl_gplus" "text",
+    "pl_attr" "text",
+    "pl_plz" "text",
+    "pl_dauer" bigint,
+    "va_land" "text",
+    "org_on_bew" boolean,
+    "org_on_name" "text",
+    "pl_typ" "text",
+    "org_on_url" "text",
+    "is_referenced" boolean DEFAULT false NOT NULL,
+    "org_on_typ" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    "org_on_intern" "text",
+    "markierung" bigint,
+    "edit_token" "uuid" DEFAULT "gen_random_uuid"(),
+    "token_expires_at" timestamp with time zone,
+    "verified_at" timestamp with time zone,
+    CONSTRAINT "platzdaten_org_on_typ_check" CHECK (("org_on_typ" <@ ARRAY['PDF'::"text", 'Webformular'::"text", 'SQL-Daten'::"text", 'Papier-Bewerbung'::"text", 'Email'::"text", 'unbek'::"text"]))
+);
+
+
+ALTER TABLE "public"."platzdaten_duplicate" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."platzdaten_duplicate" IS 'This is a duplicate of platzdaten';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_ort" IS 'Platz, Ort';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."va_adresse" IS 'Veranstalter, Strassenname';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."int_kontrolle" IS 'Internes Kontrollfeld';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_beschreibung" IS 'Beschreibung des Platzes';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_web" IS 'Platz, Webseite';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."va_web" IS 'Veranstalter Webseite';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."va_name" IS 'Veranstalter-Name';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_bez" IS 'Bezeichnung des Platzes';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."va_ort" IS 'Veranstalter, Ort';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_location" IS 'Platz, Lage des Platzes, Ortsbezeichnung';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."kal_region" IS 'Kalender-Region';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_start" IS 'Platz, Startdatum';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_ende" IS 'Platz Enddatum';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."futur_start" IS 'Zukünftige Termine Start';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_lat" IS 'Platz, Längengrad';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_lon" IS 'Platz, Breitengrad';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_gplus" IS 'Platz, G+-GeoDaten';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_attr" IS 'Platz, Anzahl der Attraktivitäten';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_plz" IS 'Neue Postleitzahl, rein nummerisch';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."pl_dauer" IS 'Laufzeit des Platzes';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."va_land" IS 'Veranstalter, Land';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."org_on_bew" IS 'Online-Bewerbung?';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."org_on_name" IS 'Begriff, der auf der Webseite gefunden wurde';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_duplicate"."org_on_intern" IS 'Interne Vermerke für Online-Formulare';
+
+
+
+ALTER TABLE "public"."platzdaten_duplicate" ALTER COLUMN "nr" ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME "public"."platzdaten_duplicate_nr_seq"
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."platzdaten_history" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "record_id" bigint NOT NULL,
@@ -1219,6 +1373,181 @@ CREATE TABLE IF NOT EXISTS "public"."platzdaten_history" (
 
 
 ALTER TABLE "public"."platzdaten_history" OWNER TO "postgres";
+
+
+CREATE TABLE IF NOT EXISTS "public"."platzdaten_imp" (
+    "pl_ort" "text",
+    "nr" bigint NOT NULL,
+    "va_adresse" "text",
+    "kal_notiz" "text" DEFAULT ''::"text",
+    "int_kontrolle" "text",
+    "va_email" "text",
+    "kal_size" "text",
+    "pl_beschreibung" "text",
+    "pl_web" "text",
+    "va_web" "text",
+    "va_name" "text",
+    "pl_bez" "text",
+    "va_ort" "text",
+    "int_check" "text",
+    "pl_location" "text",
+    "kal_plzort" "text",
+    "kal_region" "text" NOT NULL,
+    "pl_start" "date",
+    "pl_ende" "date",
+    "futur_start" "date",
+    "futur_ende" "date",
+    "futur_frist" "date",
+    "int_update" timestamp with time zone,
+    "pl_lat" "text",
+    "pl_lon" "text",
+    "pl_gplus" "text",
+    "pl_attr" "text",
+    "pl_plz" "text",
+    "pl_dauer" bigint,
+    "va_land" "text",
+    "org_on_bew" boolean,
+    "org_on_name" "text",
+    "pl_typ" "text",
+    "org_on_url" "text",
+    "is_referenced" boolean DEFAULT false NOT NULL,
+    "org_on_typ" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    "org_on_intern" "text",
+    "markierung" bigint,
+    "edit_token" "uuid" DEFAULT "gen_random_uuid"(),
+    "token_expires_at" timestamp with time zone,
+    "verified_at" timestamp with time zone,
+    CONSTRAINT "platzdaten_org_on_typ_check" CHECK (("org_on_typ" <@ ARRAY['PDF'::"text", 'Webformular'::"text", 'SQL-Daten'::"text", 'Papier-Bewerbung'::"text", 'Email'::"text", 'unbek'::"text"]))
+);
+
+
+ALTER TABLE "public"."platzdaten_imp" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_ort" IS 'Platz, Ort';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."va_adresse" IS 'Veranstalter, Strassenname';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."int_kontrolle" IS 'Internes Kontrollfeld';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_beschreibung" IS 'Beschreibung des Platzes';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_web" IS 'Platz, Webseite';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."va_web" IS 'Veranstalter Webseite';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."va_name" IS 'Veranstalter-Name';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_bez" IS 'Bezeichnung des Platzes';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."va_ort" IS 'Veranstalter, Ort';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_location" IS 'Platz, Lage des Platzes, Ortsbezeichnung';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."kal_region" IS 'Kalender-Region';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_start" IS 'Platz, Startdatum';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_ende" IS 'Platz Enddatum';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."futur_start" IS 'Zukünftige Termine Start';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_lat" IS 'Platz, Längengrad';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_lon" IS 'Platz, Breitengrad';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_gplus" IS 'Platz, G+-GeoDaten';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_attr" IS 'Platz, Anzahl der Attraktivitäten';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_plz" IS 'Neue Postleitzahl, rein nummerisch';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."pl_dauer" IS 'Laufzeit des Platzes';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."va_land" IS 'Veranstalter, Land';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."org_on_bew" IS 'Online-Bewerbung?';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."org_on_name" IS 'Begriff, der auf der Webseite gefunden wurde';
+
+
+
+COMMENT ON COLUMN "public"."platzdaten_imp"."org_on_intern" IS 'Interne Vermerke für Online-Formulare';
+
+
+
+ALTER TABLE "public"."platzdaten_imp" ALTER COLUMN "nr" ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME "public"."platzdaten_imp_nr_seq"
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+
+CREATE OR REPLACE VIEW "public"."platzdaten_platz" WITH ("security_invoker"='true') AS
+ SELECT "nr",
+    "pl_plz",
+    "pl_ort",
+    "pl_bez",
+    "pl_typ",
+    "kal_size",
+    "kal_region" AS "pl_location",
+    "pl_start",
+    "pl_ende",
+    "pl_dauer",
+    "pl_attr",
+    "pl_web"
+   FROM "public"."platzdaten";
+
+
+ALTER VIEW "public"."platzdaten_platz" OWNER TO "postgres";
 
 
 CREATE TABLE IF NOT EXISTS "public"."platzdaten_staging" (
@@ -1495,6 +1824,16 @@ ALTER TABLE ONLY "public"."help_texts"
 
 
 
+ALTER TABLE ONLY "public"."platzdaten_duplicate"
+    ADD CONSTRAINT "platzdaten_duplicate_edit_token_key" UNIQUE ("edit_token");
+
+
+
+ALTER TABLE ONLY "public"."platzdaten_duplicate"
+    ADD CONSTRAINT "platzdaten_duplicate_pkey" PRIMARY KEY ("nr");
+
+
+
 ALTER TABLE ONLY "public"."platzdaten"
     ADD CONSTRAINT "platzdaten_edit_token_key" UNIQUE ("edit_token");
 
@@ -1502,6 +1841,16 @@ ALTER TABLE ONLY "public"."platzdaten"
 
 ALTER TABLE ONLY "public"."platzdaten_history"
     ADD CONSTRAINT "platzdaten_history_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."platzdaten_imp"
+    ADD CONSTRAINT "platzdaten_imp_edit_token_key" UNIQUE ("edit_token");
+
+
+
+ALTER TABLE ONLY "public"."platzdaten_imp"
+    ADD CONSTRAINT "platzdaten_imp_pkey" PRIMARY KEY ("nr");
 
 
 
@@ -1593,6 +1942,30 @@ CREATE INDEX "idx_user_subscriptions_app_user" ON "public"."user_subscriptions" 
 
 
 
+CREATE UNIQUE INDEX "platzdaten_duplicate_NR_idx" ON "public"."platzdaten_duplicate" USING "btree" ("nr");
+
+
+
+CREATE INDEX "platzdaten_duplicate_pl_typ_idx" ON "public"."platzdaten_duplicate" USING "btree" ("pl_typ");
+
+
+
+CREATE INDEX "platzdaten_duplicate_va_email_nr_idx" ON "public"."platzdaten_duplicate" USING "btree" ("va_email", "nr") WHERE (("verified_at" IS NULL) AND ("va_email" IS NOT NULL) AND ("btrim"("va_email") <> ''::"text"));
+
+
+
+CREATE UNIQUE INDEX "platzdaten_imp_NR_idx" ON "public"."platzdaten_imp" USING "btree" ("nr");
+
+
+
+CREATE INDEX "platzdaten_imp_pl_typ_idx" ON "public"."platzdaten_imp" USING "btree" ("pl_typ");
+
+
+
+CREATE INDEX "platzdaten_imp_va_email_nr_idx" ON "public"."platzdaten_imp" USING "btree" ("va_email", "nr") WHERE (("verified_at" IS NULL) AND ("va_email" IS NOT NULL) AND ("btrim"("va_email") <> ''::"text"));
+
+
+
 CREATE INDEX "platzdaten_pl_typ_idx" ON "public"."platzdaten" USING "btree" ("pl_typ");
 
 
@@ -1669,6 +2042,11 @@ ALTER TABLE ONLY "public"."firmendaten"
 
 ALTER TABLE ONLY "public"."geschaefte"
     ADD CONSTRAINT "geschaefte_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."users"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."platzdaten_duplicate"
+    ADD CONSTRAINT "platzdaten_duplicate_markierung_fkey" FOREIGN KEY ("markierung") REFERENCES "public"."platzdaten"("nr");
 
 
 
@@ -1865,7 +2243,13 @@ ALTER TABLE "public"."help_texts" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."platzdaten" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."platzdaten_duplicate" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."platzdaten_history" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."platzdaten_imp" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."platzdaten_staging" ENABLE ROW LEVEL SECURITY;
@@ -2349,7 +2733,37 @@ GRANT ALL ON TABLE "public"."platzdaten_alphabetisch" TO "service_role";
 
 
 
+GRANT ALL ON TABLE "public"."platzdaten_duplicate" TO "anon";
+GRANT ALL ON TABLE "public"."platzdaten_duplicate" TO "authenticated";
+GRANT ALL ON TABLE "public"."platzdaten_duplicate" TO "service_role";
+
+
+
+GRANT ALL ON SEQUENCE "public"."platzdaten_duplicate_nr_seq" TO "anon";
+GRANT ALL ON SEQUENCE "public"."platzdaten_duplicate_nr_seq" TO "authenticated";
+GRANT ALL ON SEQUENCE "public"."platzdaten_duplicate_nr_seq" TO "service_role";
+
+
+
 GRANT SELECT,INSERT,REFERENCES,TRIGGER,MAINTAIN ON TABLE "public"."platzdaten_history" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."platzdaten_imp" TO "anon";
+GRANT ALL ON TABLE "public"."platzdaten_imp" TO "authenticated";
+GRANT ALL ON TABLE "public"."platzdaten_imp" TO "service_role";
+
+
+
+GRANT ALL ON SEQUENCE "public"."platzdaten_imp_nr_seq" TO "anon";
+GRANT ALL ON SEQUENCE "public"."platzdaten_imp_nr_seq" TO "authenticated";
+GRANT ALL ON SEQUENCE "public"."platzdaten_imp_nr_seq" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."platzdaten_platz" TO "anon";
+GRANT ALL ON TABLE "public"."platzdaten_platz" TO "authenticated";
+GRANT ALL ON TABLE "public"."platzdaten_platz" TO "service_role";
 
 
 
